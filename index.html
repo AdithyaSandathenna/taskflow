@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- AUTH SECTION -->
+  <div id="auth-section" class="page active">
+    <div class="auth-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="auth-container">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <h1>TaskFlow</h1>
+        <p class="brand-tagline">Get things done, elegantly.</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="tab-switcher">
+          <button class="tab active" id="tab-login" onclick="switchTab('login')">Login</button>
+          <button class="tab" id="tab-register" onclick="switchTab('register')">Register</button>
+          <span class="tab-indicator" id="tab-indicator"></span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label>Username</label>
+            <input type="text" id="login-username" placeholder="your username" required />
+          </div>
+          <div class="field-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn-primary" id="login-btn">
+            <span>Sign In</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+          <div class="field-group">
+            <label>Username</label>
+            <input type="text" id="reg-username" placeholder="choose a username" required />
+          </div>
+          <div class="field-group">
+            <label>Password</label>
+            <input type="password" id="reg-password" placeholder="••••••••" required />
+          </div>
+          <div id="register-error" class="error-msg hidden"></div>
+          <div id="register-success" class="success-msg hidden"></div>
+          <button type="submit" class="btn-primary" id="register-btn">
+            <span>Create Account</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboard-section" class="page">
+    <div class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">◈</span>
+        <span>TaskFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">▤</span> All Tasks
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill" id="user-pill">
+          <span class="user-avatar" id="user-avatar">U</span>
+          <span id="user-label">User</span>
+        </div>
+        <button class="logout-btn" onclick="handleLogout()">
+          <span>↪</span> Logout
+        </button>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <header class="dash-header">
+        <div>
+          <h2 class="dash-title">My Tasks</h2>
+          <p class="dash-subtitle" id="task-count-label">Loading...</p>
+        </div>
+        <button class="btn-add" onclick="openModal()">
+          <span>+</span> New Task
+        </button>
+      </header>
+
+      <div id="task-list" class="task-list">
+        <div class="loading-tasks">
+          <span class="spinner"></span> Loading tasks...
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD TASK MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>New Task</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <form onsubmit="handleAddTask(event)">
+        <div class="field-group">
+          <label>Task Description</label>
+          <textarea id="task-input" placeholder="What needs to be done?" rows="4" required></textarea>
+        </div>
+        <div id="task-error" class="error-msg hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="add-task-btn">
+            <span>Add Task</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
